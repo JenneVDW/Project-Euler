@@ -25,8 +25,6 @@ def gen_consec_sum(x):
         else:
             return c
 
-
-
 x = 2
 while True:
     if is_prime(gen_consec_sum(x)[0]):
