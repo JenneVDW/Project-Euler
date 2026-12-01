@@ -25,11 +25,24 @@ def gen_consec_sum(x):
         else:
             return c
 
-x = 2
+a = 2
+primes = []
+while len(primes) < 100:
+    for b in range(2, math.isqrt(a) + 1):
+        if a % b == 0:
+            break
+    else:
+        primes.append(a)
+    a += 1
+
+n = 0
+x = gen_consec_sum(2)
+y = x[0]
 while True:
-    if is_prime(gen_consec_sum(x)[0]):
-        print(f"{gen_consec_sum(x)[0]} is the sum of {gen_consec_sum(x)[1]} primes, and is prime.")
+    if is_prime(y):
+        print(f"{y} is the sum of {x[1]} primes, and is prime.")
         break
     else:
-        print(f"{gen_consec_sum(x)[0]} is the sum of {gen_consec_sum(x)[1]} primes, and is not prime.")
-        x += 1
+        print(f"{y} is the sum of {x[1]} primes, and is not prime.")
+        y -= primes[n]
+        n += 1
