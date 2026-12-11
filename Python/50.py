@@ -38,11 +38,13 @@ while len(primes) < 100:
 n = 0
 x = gen_consec_sum(2)
 y = x[0]
+z = x[1]
 while True:
     if is_prime(y):
-        print(f"{y} is the sum of {x[1]} primes, and is prime.")
+        print(f"{y} is the sum of {z} primes, and is prime.")
         break
     else:
-        print(f"{y} is the sum of {x[1]} primes, and is not prime.")
+        print(f"{y} is the sum of {z} primes, and is not prime.")
         y -= primes[n]
+        z -= 1
         n += 1
